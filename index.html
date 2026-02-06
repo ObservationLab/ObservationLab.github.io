@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab of Human Behavior Observation</title>
+    <style>
+        :root {
+            --primary-blue: #1a3a5f;
+            --accent-gold: #c5a059;
+            --light-gray: #f4f7f6;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fff;
+        }
+
+        /* --- Header & Mission --- */
+        header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .mission-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 20px; }
+        .mission-text { font-size: 1.2rem; font-style: italic; opacity: 0.9; }
+
+        /* --- Action Buttons --- */
+        .cta-container {
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-borrow { background: var(--accent-gold); color: white; }
+        .btn-space { background: white; color: var(--primary-blue); border: 2px solid var(--primary-blue); }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+        /* --- Gallery Section --- */
+        .gallery-section { padding: 50px 20px; max-width: 1200px; margin: 0 auto; }
+        .gallery-title { text-align: center; margin-bottom: 40px; border-bottom: 2px solid var(--light-gray); padding-bottom: 10px; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .item-card {
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .item-card:hover { background: #e8eceb; }
+
+        .item-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #ddd; /* Placeholder color */
+        }
+
+        .item-card p { padding: 15px; font-weight: 600; margin: 0; }
+
+        footer { text-align: center; padding: 40px; font-size: 0.9rem; color: #777; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="mission-container">
+            <h1>Laboratory of Human Behavior Observation</h1>
+            <p class="mission-text">
+                "Our mission is to advance the understanding of human interaction through high-fidelity data collection and interdisciplinary research, providing scholars with the state-of-the-art tools necessary to decode the complexities of social behavior."
+            </p>
+            
+            <div class="cta-container">
+                <a href="#borrow" class="btn btn-borrow">Borrow Material</a>
+                <a href="#space" class="btn btn-space">Reserve Lab Space</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="gallery-section">
+        <h2 class="gallery-title">Research Infrastructure & Equipment</h2>
+        
+        <div class="gallery-grid">
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=400" alt="Wireless Camera">
+                <p>Wireless Observation Cameras</p>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400" alt="DSLR">
+                <p>DSLR High-Resolution Cameras</p>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=400" alt="Audio Recorder">
+                <p>Zoom Multi-Track Audio Recorders</p>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=400" alt="360 Camera">
+                <p>360° Immersive Cameras</p>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=400" alt="iPad">
+                <p>iPad Pro Mobile Coding Stations</p>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=400" alt="Drone">
+                <p>Aerial Observation Drones</p>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=400" alt="Eye Tracking">
+                <p>Mobile Eye-Tracking Glasses</p>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1521111756787-d2f69136cedf?auto=format&fit=crop&w=400" alt="Document Camera">
+                <p>High-Def Document Cameras</p>
+            </div>
+            <div class="item-card">
+                <img src="https://images.unsplash.com/photo-1589739900243-4b52cd9b104e?auto=format&fit=crop&w=400" alt="Stabilized Camera">
+                <p>Gimbal-Stabilized Field Cameras</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Laboratory of Human Behavior Observation. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
