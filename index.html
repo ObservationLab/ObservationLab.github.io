@@ -1,175 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Observation Lab | Human Behavior Research</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --black: #000000;
-            --white: #ffffff;
-            --gray-light: #f9f9f9;
-            --gray-border: #eeeeee;
-            --accent: #d6001c; /* A nod to university red, can be changed */
-        }
+<section id="reserve" class="reservation-section" style="padding: 100px 5%; border-top: 1px solid #eee;">
+    <span class="section-label">Availability & Booking</span>
+    <h2 style="font-size: 2.5rem; margin-bottom: 50px;">Reserve Space or Equipment</h2>
 
-        body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            background-color: var(--white);
-            color: var(--black);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* --- Minimalist Navigation --- */
-        nav {
-            padding: 20px 5%;
-            border-bottom: 1px solid var(--gray-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo { font-weight: 700; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; }
-
-        /* --- Hero Section --- */
-        .hero {
-            padding: 100px 5%;
-            max-width: 1000px;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            line-height: 1.1;
-            margin-bottom: 30px;
-            font-weight: 700;
-        }
-
-        .mission-statement {
-            font-size: 1.5rem;
-            color: #555;
-            font-weight: 300;
-            line-height: 1.6;
-            margin-bottom: 40px;
-            border-left: 4px solid var(--black);
-            padding-left: 30px;
-        }
-
-        /* --- Buttons --- */
-        .btn-group { display: flex; gap: 20px; }
-        .btn {
-            padding: 18px 35px;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            transition: 0.3s;
-        }
-
-        .btn-primary { background: var(--black); color: var(--white); }
-        .btn-secondary { border: 1px solid var(--black); color: var(--black); }
-        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
-
-        /* --- Equipment Gallery --- */
-        .facility-section { padding: 80px 5%; background-color: var(--gray-light); }
-        .section-label { text-transform: uppercase; font-size: 0.8rem; letter-spacing: 3px; color: #999; margin-bottom: 20px; display: block; }
+    <div class="reservation-container" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px;">
         
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 2px; /* Thin lines between cards */
-            background-color: var(--gray-border);
-            border: 1px solid var(--gray-border);
-        }
+        <div class="calendar-box">
+            <h4 style="text-transform: uppercase; font-size: 0.7rem; margin-bottom: 20px;">Lab Schedule - February 2026</h4>
+            <div class="calendar-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid #eee;">
+                <div style="padding: 10px; background: #f9f9f9; font-weight: bold; font-size: 0.7rem; text-align: center;">M</div>
+                <div style="padding: 10px; background: #f9f9f9; font-weight: bold; font-size: 0.7rem; text-align: center;">T</div>
+                <div style="padding: 10px; background: #f9f9f9; font-weight: bold; font-size: 0.7rem; text-align: center;">W</div>
+                <div style="padding: 10px; background: #f9f9f9; font-weight: bold; font-size: 0.7rem; text-align: center;">T</div>
+                <div style="padding: 10px; background: #f9f9f9; font-weight: bold; font-size: 0.7rem; text-align: center;">F</div>
+                <div style="padding: 10px; background: #f9f9f9; font-weight: bold; font-size: 0.7rem; text-align: center; color: #ccc;">S</div>
+                <div style="padding: 10px; background: #f9f9f9; font-weight: bold; font-size: 0.7rem; text-align: center; color: #ccc;">S</div>
 
-        .item-card {
-            background: var(--white);
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: 0.3s;
-        }
-
-        .item-card:hover { background: #fffdf9; }
-
-        .item-card img {
-            width: 100%;
-            height: 250px;
-            object-fit: contain;
-            margin-bottom: 30px;
-            filter: grayscale(100%);
-            transition: 0.5s;
-        }
-
-        .item-card:hover img { filter: grayscale(0%); }
-
-        .item-category { font-size: 0.7rem; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
-        .item-name { font-size: 1.4rem; font-weight: 700; margin: 0 0 10px 0; }
-        .item-spec { font-size: 0.9rem; color: #666; }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .gallery-grid { grid-template-columns: 1fr; }
-        }
-    </style>
-</head>
-<body>
-
-    <nav>
-        <div class="logo">Observation Lab</div>
-        <div>Menu ☰</div>
-    </nav>
-
-    <main>
-        <section class="hero">
-            <h1>Human Behavior Observation Facility.</h1>
-            <p class="mission-statement">
-                We provide advanced technical infrastructure to capture, analyze, and understand human interaction. Our facility serves as a hub for interdisciplinary research, blending high-fidelity recording with behavioral data science.
-            </p>
-            <div class="btn-group">
-                <a href="#" class="btn btn-primary">Borrow Material</a>
-                <a href="#" class="btn btn-secondary">Reserve Space</a>
+                <div class="day" style="padding: 20px; border: 1px solid #eee; text-align: center; background: #fff;">9</div>
+                <div class="day" style="padding: 20px; border: 1px solid #eee; text-align: center; background: #fff; position: relative;">10 <span style="position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span></div>
+                <div class="day" style="padding: 20px; border: 1px solid #eee; text-align: center; background: #fff;">11</div>
+                <div class="day" style="padding: 20px; border: 1px solid #eee; text-align: center; background: #fff;">12</div>
+                <div class="day active" style="padding: 20px; border: 1px solid #000; text-align: center; background: #f0f0f0; font-weight: bold;">13</div>
+                <div class="day" style="padding: 20px; border: 1px solid #eee; text-align: center; background: #fff; color: #ccc;">14</div>
+                <div class="day" style="padding: 20px; border: 1px solid #eee; text-align: center; background: #fff; color: #ccc;">15</div>
             </div>
-        </section>
+            <p style="font-size: 0.8rem; color: #888; margin-top: 15px;">● Red dots indicate high-demand sessions or existing workshop bookings.</p>
+        </div>
 
-        <section class="facility-section">
-            <span class="section-label">Available Equipment Inventory</span>
-            <div class="gallery-grid">
+        <div class="booking-form">
+            <form style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="form-group">
+                    <label style="display: block; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 8px;">Full Name</label>
+                    <input type="text" placeholder="Dr. Jane Smith" style="width: 100%; padding: 12px; border: 1px solid #ddd; font-family: inherit;">
+                </div>
                 
-                <div class="item-card">
-                    <div>
-                        <div class="item-category">Aerial Observation</div>
-                        <h3 class="item-name">DJI Mini 4 Pro</h3>
-                        <p class="item-spec">Ultra-light quadricopter for outdoor behavioral mapping and aerial tracking.</p>
-                    </div>
-                    <img src="https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=500" alt="Drone">
+                <div class="form-group">
+                    <label style="display: block; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 8px;">Request Type</label>
+                    <select style="width: 100%; padding: 12px; border: 1px solid #ddd; font-family: inherit;">
+                        <option>Borrow Equipment</option>
+                        <option>Reserve Lab Space</option>
+                        <option>Technical Consultation</option>
+                    </select>
                 </div>
 
-                <div class="item-card">
-                    <div>
-                        <div class="item-category">Immersive Video</div>
-                        <h3 class="item-name">Insta360 X3 / Ricoh Theta Z1</h3>
-                        <p class="item-spec">Dual 360° cameras for total-room environment capture and situational analysis.</p>
-                    </div>
-                    <img src="https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=500" alt="360 Camera">
+                <div class="form-group">
+                    <label style="display: block; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 8px;">Item / Project Details</label>
+                    <textarea placeholder="e.g., Requesting DJI Mini 4 Pro for field study" rows="4" style="width: 100%; padding: 12px; border: 1px solid #ddd; font-family: inherit;"></textarea>
                 </div>
 
-                <div class="item-card">
-                    <div>
-                        <div class="item-category">Mobile Tracking</div>
-                        <h3 class="item-name">DJI Osmo Pocket 3</h3>
-                        <p class="item-spec">Stabilized gimbal cameras for smooth, close-up tracking of participants in motion.</p>
-                    </div>
-                    <img src="https://images.unsplash.com/photo-1589739900243-4b52cd9b104e?auto=format&fit=crop&w=500" alt="Gimbal">
-                </div>
-
-                <div class="item-card">
-                    <div>
-                        <div class="item-category">Biometrics</div>
-                        <h3 class="item-name">Eye Tracking Glasses</h3>
-                        <p class="item-spec">Mobile gaze-tracking solutions to observe visual attention and cognitive focus.</p>
-                    </div>
-                    <img src="
+                <button type="submit" class="btn btn-primary" style="border: none; cursor: pointer;">Submit Request</button>
+            </form>
+        </div>
+    </div>
+</section>
